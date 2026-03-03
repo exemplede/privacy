@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de Confidentialite - Delegue d'Or</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C8982C;
+            --gold-light: #F5E6B8;
+            --gold-dark: #8B6914;
+            --bg: #FDFBF7;
+            --bg-card: #FFFFFF;
+            --text: #2C2417;
+            --text-muted: #7A6E5D;
+            --border: #E8DEC8;
+            --shadow: 0 2px 20px rgba(139, 105, 20, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 16px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2C2417 0%, #3D3225 50%, #2C2417 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(200, 152, 44, 0.15) 0%, transparent 70%);
+        }
+
+        .header-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(145deg, var(--gold), var(--gold-dark));
+            border-radius: 16px;
+            margin: 0 auto 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 24px rgba(200, 152, 44, 0.3);
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: #FFFFFF;
+            position: relative;
+            letter-spacing: 0.02em;
+        }
+
+        header p {
+            color: var(--gold-light);
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .gold-bar {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            box-shadow: 0 4px 30px rgba(139, 105, 20, 0.1);
+        }
+
+        .section-number {
+            display: inline-block;
+            background: linear-gradient(145deg, var(--gold), var(--gold-dark));
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        p { margin-bottom: 0.85rem; color: var(--text); }
+
+        ul { padding-left: 1.2rem; margin-bottom: 0.85rem; }
+
+        li { margin-bottom: 0.5rem; color: var(--text); }
+        li::marker { color: var(--gold); }
+
+        strong { font-weight: 600; color: var(--text); }
+
+        a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 2px; }
+        a:hover { color: var(--gold); }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem 3rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        footer span { color: var(--gold); }
+
+        @media (max-width: 600px) {
+            header { padding: 2rem 1rem; }
+            header h1 { font-size: 1.5rem; }
+            main { padding: 1.5rem 1rem 3rem; }
+            section { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-icon">&#127942;</div>
+    <h1>Politique de Confidentialit&#233;</h1>
+    <p>D&#233;l&#233;gu&#233; d'Or</p>
+    <div class="gold-bar"></div>
+</header>
+
+<main>
+    <p class="last-updated">Derni&#232;re mise &#224; jour : 3 mars 2026</p>
+
+    <section>
+        <div class="section-number">1</div>
+        <h2>Introduction</h2>
+        <p>Bienvenue sur <strong>D&#233;l&#233;gu&#233; d'Or</strong>. Nous accordons une grande importance &#224; la protection de vos donn&#233;es personnelles. La pr&#233;sente politique de confidentialit&#233; a pour but de vous informer sur les donn&#233;es que nous collectons, comment nous les utilisons et quels sont vos droits.</p>
+        <p>En utilisant notre application, vous acceptez les pratiques d&#233;crites dans cette politique.</p>
+    </section>
+
+    <section>
+        <div class="section-number">2</div>
+        <h2>Donn&#233;es collect&#233;es</h2>
+        <p>Nous collectons les types de donn&#233;es suivants :</p>
+        <ul>
+            <li><strong>Informations d'identification :</strong> nom, pr&#233;nom, adresse e-mail (lors de la cr&#233;ation de votre compte ou de l'utilisation de certaines fonctionnalit&#233;s).</li>
+            <li><strong>Photos et fichiers :</strong> images ou documents que vous choisissez de t&#233;l&#233;charger ou de partager via l'application.</li>
+        </ul>
+        <p>Ces donn&#233;es sont collect&#233;es uniquement lorsque vous les fournissez volontairement.</p>
+    </section>
+
+    <section>
+        <div class="section-number">3</div>
+        <h2>Utilisation des donn&#233;es</h2>
+        <p>Vos donn&#233;es sont utilis&#233;es aux fins suivantes :</p>
+        <ul>
+            <li>Assurer le bon fonctionnement de l'application et de ses fonctionnalit&#233;s.</li>
+            <li>G&#233;rer votre compte utilisateur.</li>
+            <li>Am&#233;liorer l'exp&#233;rience utilisateur et la qualit&#233; de nos services.</li>
+            <li>Vous contacter en cas de besoin (mises &#224; jour, support technique).</li>
+        </ul>
+        <p>Nous ne vendons jamais vos donn&#233;es personnelles &#224; des tiers.</p>
+    </section>
+
+    <section>
+        <div class="section-number">4</div>
+        <h2>Stockage et s&#233;curit&#233;</h2>
+        <p>Vos donn&#233;es sont stock&#233;es de mani&#232;re s&#233;curis&#233;e. Nous mettons en oeuvre des mesures techniques et organisationnelles appropri&#233;es pour prot&#233;ger vos informations contre tout acc&#232;s non autoris&#233;, toute modification, divulgation ou destruction.</p>
+        <p>Les photos et fichiers que vous partagez sont conserv&#233;s uniquement le temps n&#233;cessaire &#224; leur utilisation dans l'application.</p>
+    </section>
+
+    <section>
+        <div class="section-number">5</div>
+        <h2>Partage des donn&#233;es</h2>
+        <p>Vos donn&#233;es personnelles ne sont partag&#233;es avec des tiers que dans les cas suivants :</p>
+        <ul>
+            <li>Avec votre consentement explicite.</li>
+            <li>Pour se conformer &#224; une obligation l&#233;gale.</li>
+            <li>Avec des prestataires de services qui nous aident &#224; faire fonctionner l'application (h&#233;bergement, analytics), dans le respect de la confidentialit&#233;.</li>
+        </ul>
+    </section>
+
+    <section>
+        <div class="section-number">6</div>
+        <h2>Vos droits</h2>
+        <p>Conform&#233;ment &#224; la r&#233;glementation en vigueur, vous disposez des droits suivants :</p>
+        <ul>
+            <li><strong>Acc&#232;s :</strong> vous pouvez demander une copie de vos donn&#233;es personnelles.</li>
+            <li><strong>Rectification :</strong> vous pouvez demander la correction de donn&#233;es inexactes.</li>
+            <li><strong>Suppression :</strong> vous pouvez demander la suppression de vos donn&#233;es.</li>
+            <li><strong>Opposition :</strong> vous pouvez vous opposer au traitement de vos donn&#233;es.</li>
+        </ul>
+        <p>Pour exercer ces droits, contactez-nous &#224; l'adresse indiqu&#233;e ci-dessous.</p>
+    </section>
+
+    <section>
+        <div class="section-number">7</div>
+        <h2>Services tiers</h2>
+        <p>L'application peut utiliser des services tiers (par exemple Google Play Services, Firebase) qui collectent des informations permettant de vous identifier. Nous vous invitons &#224; consulter les politiques de confidentialit&#233; de ces services.</p>
+    </section>
+
+    <section>
+        <div class="section-number">8</div>
+        <h2>Modifications</h2>
+        <p>Nous pouvons mettre &#224; jour cette politique de confidentialit&#233; de temps &#224; autre. Toute modification sera publi&#233;e sur cette page avec une date de mise &#224; jour r&#233;vis&#233;e. Nous vous encourageons &#224; consulter cette page r&#233;guli&#232;rement.</p>
+    </section>
+
+    <section>
+        <div class="section-number">9</div>
+        <h2>Contact</h2>
+        <p>Si vous avez des questions ou des pr&#233;occupations concernant cette politique de confidentialit&#233;, vous pouvez nous contacter :</p>
+        <p><strong>E-mail :</strong> <a href="mailto:jcdigitsl@gmail.com">jcdigits@gmail.com</a></p>
+    </section>
+</main>
+
+<footer>
+    <p><span>&#127942;</span> D&#233;l&#233;gu&#233; d'Or &#8212; Tous droits r&#233;serv&#233;s &#169; 2026</p>
+</footer>
+
+</body>
+</html>
