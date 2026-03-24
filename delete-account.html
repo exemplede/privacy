@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppression de compte - Delegue d'Or</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C8982C;
+            --gold-light: #F5E6B8;
+            --gold-dark: #8B6914;
+            --bg: #FDFBF7;
+            --bg-card: #FFFFFF;
+            --text: #2C2417;
+            --text-muted: #7A6E5D;
+            --border: #E8DEC8;
+            --shadow: 0 2px 20px rgba(139, 105, 20, 0.06);
+            --red: #C0392B;
+            --red-light: #FDEDEB;
+            --red-border: #E8B4AE;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 16px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2C2417 0%, #3D3225 50%, #2C2417 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(200, 152, 44, 0.15) 0%, transparent 70%);
+        }
+
+        .header-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(145deg, var(--gold), var(--gold-dark));
+            border-radius: 16px;
+            margin: 0 auto 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 24px rgba(200, 152, 44, 0.3);
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: #FFFFFF;
+            position: relative;
+            letter-spacing: 0.02em;
+        }
+
+        header p {
+            color: var(--gold-light);
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .gold-bar {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        main {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        .intro-text {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .warning-box {
+            background: var(--red-light);
+            border: 1px solid var(--red-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .warning-box h3 {
+            color: var(--red);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box p {
+            color: #5A2D27;
+            font-size: 0.9rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .info-box h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .info-box p {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .info-box ul {
+            padding-left: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-box li {
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .info-box li::marker {
+            color: var(--gold);
+        }
+
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-card h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        label .required {
+            color: var(--red);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(200, 152, 44, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: var(--red-light);
+            border-radius: 8px;
+            border: 1px solid var(--red-border);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 0.2rem;
+            accent-color: var(--red);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #5A2D27;
+            margin: 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        .submit-btn:hover {
+            background: #A93226;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .success-message .check-icon {
+            width: 64px;
+            height: 64px;
+            background: #27AE60;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+        }
+
+        .success-message h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .success-message p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem 3rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        footer a {
+            color: var(--gold-dark);
+            text-decoration: underline;
+        }
+
+        footer span { color: var(--gold); }
+
+        @media (max-width: 600px) {
+            header { padding: 2rem 1rem; }
+            header h1 { font-size: 1.5rem; }
+            main { padding: 1.5rem 1rem 3rem; }
+            .form-card, .info-box { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-icon">&#127942;</div>
+    <h1>Suppression de compte</h1>
+    <p>D&#233;l&#233;gu&#233; d'Or</p>
+    <div class="gold-bar"></div>
+</header>
+
+<main>
+    <p class="intro-text">
+        Vous souhaitez supprimer votre compte et les donn&#233;es associ&#233;es ? Remplissez le formulaire ci-dessous et nous traiterons votre demande.
+    </p>
+
+    <div class="warning-box">
+        <h3>&#9888;&#65039; Attention &#8212; Cette action est irr&#233;versible</h3>
+        <p>La suppression de votre compte entra&#238;nera la perte d&#233;finitive de toutes vos donn&#233;es, y compris votre profil, vos photos, fichiers et tout contenu associ&#233; &#224; votre compte.</p>
+    </div>
+
+    <div class="info-box">
+        <h2>Ce qui sera supprim&#233;</h2>
+        <ul>
+            <li>Vos informations personnelles (nom, pr&#233;nom, e-mail)</li>
+            <li>Vos photos et fichiers t&#233;l&#233;charg&#233;s</li>
+            <li>Votre historique et vos donn&#233;es d'utilisation</li>
+            <li>Tout contenu li&#233; &#224; votre compte</li>
+        </ul>
+        <p>Le traitement de votre demande sera effectu&#233; dans un d&#233;lai maximum de <strong>30 jours</strong> &#224; compter de la r&#233;ception.</p>
+    </div>
+
+    <div class="form-card" id="formCard">
+        <h2>Demande de suppression</h2>
+
+        <div class="form-group">
+            <label>Nom complet <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="Entrez votre nom complet" required>
+        </div>
+
+        <div class="form-group">
+            <label>Adresse e-mail associ&#233;e au compte <span class="required">*</span></label>
+            <input type="email" id="userEmail" placeholder="exemple@email.com" required>
+        </div>
+
+        <div class="form-group">
+            <label>Raison de la suppression (facultatif)</label>
+            <textarea id="reason" placeholder="Dites-nous pourquoi vous souhaitez supprimer votre compte..."></textarea>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="confirmCheck">
+            <label for="confirmCheck">Je comprends que la suppression de mon compte est d&#233;finitive et que toutes mes donn&#233;es seront effac&#233;es de mani&#232;re irr&#233;versible.</label>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" disabled onclick="submitRequest()">
+            Demander la suppression de mon compte
+        </button>
+    </div>
+
+    <div class="success-message" id="successMsg">
+        <div class="check-icon">&#10003;</div>
+        <h2>Demande envoy&#233;e avec succ&#232;s</h2>
+        <p>Votre demande de suppression a bien &#233;t&#233; enregistr&#233;e. Vous recevrez un e-mail de confirmation. Le traitement sera effectu&#233; dans un d&#233;lai de 30 jours maximum.</p>
+    </div>
+</main>
+
+<footer>
+    <p><a href="index.html">Politique de confidentialit&#233;</a></p>
+    <p style="margin-top:0.5rem;"><span>&#127942;</span> D&#233;l&#233;gu&#233; d'Or &#8212; Tous droits r&#233;serv&#233;s &#169; 2026</p>
+</footer>
+
+<script>
+    var checkbox = document.getElementById('confirmCheck');
+    var submitBtn = document.getElementById('submitBtn');
+
+    checkbox.addEventListener('change', function() {
+        submitBtn.disabled = !this.checked;
+    });
+
+    function submitRequest() {
+        var name = document.getElementById('fullName').value.trim();
+        var email = document.getElementById('userEmail').value.trim();
+
+        if (!name || !email) {
+            alert('Veuillez remplir tous les champs obligatoires.');
+            return;
+        }
+
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('Veuillez entrer une adresse e-mail valide.');
+            return;
+        }
+
+        var reason = document.getElementById('reason').value.trim();
+        var subject = encodeURIComponent('Demande de suppression de compte - Delegue d\'Or');
+        var body = encodeURIComponent(
+            'Demande de suppression de compte\n\n' +
+            'Nom : ' + name + '\n' +
+            'Email : ' + email + '\n' +
+            'Raison : ' + (reason || 'Non precis\u00e9e') + '\n\n' +
+            'Je confirme vouloir supprimer mon compte et toutes les donnees associees.'
+        );
+
+        window.location.href = 'mailto:ouedraogojeanclaude566039@gmail.com?subject=' + subject + '&body=' + body;
+
+        document.getElementById('formCard').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
